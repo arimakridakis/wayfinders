@@ -35,6 +35,7 @@ export const site = {
         { label: 'School Programs', href: '/school-programs' },
         { label: 'Corporate Retreats', href: '/corporate-retreats' },
         { label: 'Walk & Talks', href: '/walk-talks' },
+        { label: 'Resilient Rivertowns (Program Partner)', href: 'https://www.resilientrivertowns.org/home' },
       ],
     },
     { label: 'Contact Us', href: '/contact-us' },
