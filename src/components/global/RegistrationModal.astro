@@ -9,7 +9,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
     <p class="registration-modal__eyebrow">Registration details</p>
     <h2 id="registration-title">Tell us who’s joining.</h2>
     <p class="registration-modal__program">Registering for <strong data-registration-program-label></strong></p>
-    <p>We’ll collect these details before sending you to QuickBooks for secure payment.</p>
+    <p>We’ll collect these details before sending you to <span data-payment-provider>QuickBooks</span> for secure payment.</p>
     <form data-registration-form>
       <label>First name <input name="firstName" autocomplete="given-name" required /></label>
       <label>Last name <input name="lastName" autocomplete="family-name" required /></label>
@@ -21,7 +21,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
       <button type="submit">Continue to secure payment <span aria-hidden="true">→</span></button>
     </form>
     <p class="registration-modal__error" data-registration-error role="alert" hidden></p>
-    <p class="registration-modal__privacy">Your space is not confirmed until payment is completed in QuickBooks.</p>
+    <p class="registration-modal__privacy">Your space is not confirmed until payment is completed in <span data-payment-provider>QuickBooks</span>.</p>
   </section>
 </div>
 
@@ -37,6 +37,7 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
     const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
     let trigger: HTMLElement | null = null;
     let paymentUrl = '';
+    let provider = 'QuickBooks';
     let recaptchaLoader: Promise<Recaptcha> | null = null;
 
     const setError = (message = '') => {
@@ -86,6 +87,8 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
     const open = (event: Event) => {
       trigger = event.currentTarget as HTMLElement;
       paymentUrl = trigger.dataset.registrationPaymentUrl || '';
+      provider = paymentUrl.startsWith('https://www.zeffy.com/') ? 'Zeffy' : 'QuickBooks';
+      modal.querySelectorAll('[data-payment-provider]').forEach((label) => { label.textContent = provider; });
       const program = trigger.dataset.registrationProgram || 'this Wayfinders program';
       if (programLabel) programLabel.textContent = program;
       modal.removeAttribute('hidden');
@@ -102,12 +105,12 @@ const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
       setError();
       if (submitButton) submitButton.disabled = true;
       const fields = new FormData(form);
-      // Send visitors to QuickBooks immediately, while their registration is
+      // Send visitors to checkout immediately, while their registration is
       // saved in the original tab. Calling this synchronously avoids popup
       // blockers and prevents reCAPTCHA or the sheet request from delaying payment.
       const paymentWindow = window.open(paymentUrl, '_blank');
       if (!paymentWindow) {
-        setError('Please allow pop-ups for this site, then try again to continue to QuickBooks.');
+        setError(`Please allow pop-ups for this site, then try again to continue to ${provider}.`);
         if (submitButton) submitButton.disabled = false;
         return;
       }
