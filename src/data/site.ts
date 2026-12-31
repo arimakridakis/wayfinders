@@ -23,7 +23,7 @@ export const site = {
       label: 'Programs',
       children: [
         { label: 'Program Overview', href: '/fall-2026-programs-overview' },
-        { label: 'Base Camp Programs (K-8th graders)', href: '/fall-2026-base-camp-k-8' },
+        { label: 'Winter & Spring 2027 Base Camp (K-8th graders)', href: '/winter-spring-2027-base-camp-k-8' },
         { label: 'Walk & Talks', href: '/walk-talks' },
         { label: 'Internships', href: '/internships' },
         { label: 'Forest Tots (12-30 months)', href: '/forest-tots-12-30-months' },
